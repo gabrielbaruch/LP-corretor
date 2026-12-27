@@ -9,13 +9,8 @@ import {
 } from "@/components/ui/icons";
 import { Logo } from "./Logo";
 
-async function getYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
-export async function Footer() {
-  const year = await getYear();
+export function Footer() {
+  const year = new Date().getFullYear();
   const linkClass =
     "inline-flex items-center gap-2 text-muted transition hover:text-white";
   return (

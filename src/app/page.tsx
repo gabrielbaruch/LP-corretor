@@ -25,7 +25,7 @@ const jsonLd = {
       name: siteConfig.brand,
       description: siteConfig.description,
       url: siteConfig.url,
-      image: `${siteConfig.url}/opengraph-image`,
+      image: `${siteConfig.url}/opengraph-image.png`,
       ...(siteConfig.email ? { email: siteConfig.email } : {}),
       areaServed: "BR",
       founder: {

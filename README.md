@@ -1,6 +1,6 @@
 # LP Corretor: tráfego pago para corretores de imóveis
 
-Next.js 16 (App Router) + TypeScript + Tailwind CSS 4. Página estática, otimizada para SEO, acessível e pronta para a Vercel (plano gratuito).
+Next.js 16 (App Router) + TypeScript + Tailwind CSS 4. Página estática, otimizada para SEO, acessível e pronta para hospedagem gratuita.
 
 ## Rodar localmente
 ```bash
@@ -23,7 +23,7 @@ npm run dev                  # http://localhost:3000
 | Variável | Uso |
 |---|---|
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número com DDI+DDD, só dígitos (ex.: `5511999999999`) |
-| `NEXT_PUBLIC_SITE_URL` | URL pública. Na Vercel, se vazio, usa o domínio `.vercel.app` automaticamente |
+| `NEXT_PUBLIC_SITE_URL` | URL pública do site, usada na prévia do link e no SEO |
 | `NEXT_PUBLIC_GA4_ID` | Google Analytics 4 (`G-XXXX`) |
 | `NEXT_PUBLIC_GTM_ID` | Google Tag Manager (`GTM-XXXX`) |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel (apenas números) |
@@ -37,17 +37,17 @@ Todo clique em CTA de WhatsApp, botão flutuante e envio do formulário dispara:
 
 Marque `generate_lead` como conversão-chave no GA4.
 
-## Publicar na Vercel (gratuito, sem domínio)
-1. Envie o projeto para um repositório no GitHub.
-2. Em vercel.com → **Add New → Project**, importe o repositório (detecção automática do Next.js).
-3. Em **Environment Variables**, cadastre as variáveis acima.
-4. **Deploy**. O site fica em `https://seu-projeto.vercel.app`.
-Depois de alterar variáveis, faça um **Redeploy**.
+## Publicar de graça (GitHub Pages)
+1. No GitHub, abra **Settings → Pages** e, em **Source**, escolha **GitHub Actions** (só na primeira vez).
+2. Em **Actions → Publicar LP**, clique em **Run workflow**.
+
+O endereço é https://gabrielbaruch.github.io/LP-corretor/. Depois disso, cada alteração na `main` é publicada sozinha.
+`npm run build` gera o site estático na pasta `out/`, sem servidor nem banco de dados.
 
 ## Estrutura
 ```
 src/
-  app/          layout (SEO, fontes, analytics), page, sitemap, robots, opengraph-image
+  app/          layout (SEO, fontes, analytics), page, sitemap, robots, opengraph-image.png (prévia do link)
   components/
     ui/         Button, Card, Container, Section, SectionHeading, Reveal, Accordion, IconBadge, icons
     layout/     Header, Logo, Footer, WhatsAppFloat

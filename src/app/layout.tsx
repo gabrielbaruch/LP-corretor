@@ -18,7 +18,7 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
+  metadataBase: new URL(new URL(siteConfig.url).origin),
   title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   keywords: [
@@ -30,11 +30,11 @@ export const metadata: Metadata = {
     "marketing imobiliário",
   ],
   authors: [{ name: siteConfig.name }],
-  alternates: { canonical: "/" },
+  alternates: { canonical: `${siteConfig.url}/` },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
-    url: "/",
+    url: `${siteConfig.url}/`,
     siteName: siteConfig.brand,
     title: siteConfig.title,
     description: siteConfig.description,

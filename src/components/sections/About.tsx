@@ -29,7 +29,7 @@ export function About() {
         <Reveal>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0b0b0b]">
             <Image
-              src="/gabriel-baruch.jpg"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/gabriel-baruch.jpg`}
               alt={`${siteConfig.name}, ${siteConfig.role.toLowerCase()}`}
               fill
               sizes="(min-width: 1024px) 448px, 90vw"
